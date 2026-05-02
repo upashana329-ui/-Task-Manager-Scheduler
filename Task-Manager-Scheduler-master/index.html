@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager Scheduler</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="App">
+    <button class="dark-mode-button" id="dark-mode-toggle" title="Toggle Dark Mode">
+      <i class="fa-regular fa-moon"></i>
+    </button>
+    <h1>Task Manager Scheduler</h1>
+
+    <!-- Dashboard Summary Cards -->
+    <div class="dashboard-cards">
+      <div class="card total">
+        <div class="card-title"><i class="fa fa-list"></i> Total Processes</div>
+        <div class="card-value" id="total-processes">0</div>
+      </div>
+      <div class="card cpu">
+        <div class="card-title"><i class="fa fa-microchip"></i> High CPU</div>
+        <div class="card-value" id="high-cpu">0</div>
+      </div>
+      <div class="card memory">
+        <div class="card-title"><i class="fa fa-memory"></i> High Memory</div>
+        <div class="card-value" id="high-memory">0</div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="spinner" style="display:none;">
+      <i class="fa fa-spinner fa-spin"></i> Loading...
+    </div>
+
+    <!-- Search and Filter  -->
+    <div class="controls">
+      <div class="search-wrapper">
+        <input type="text" id="search" placeholder="Search by name...">
+        <button id="clear-search" title="Clear Search"><i class="fa fa-times"></i></button>
+      </div>
+      <select id="filter">
+        <option value="all">All</option>
+        <option value="high-cpu">High CPU</option>
+        <option value="high-memory">High Memory</option>
+      </select>
+    </div>
+
+    <!-- Process Table -->
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>PID</th>
+            <th>Name</th>
+            <th>CPU (%)</th>
+            <th>Memory (%)</th>
+            <th>Priority</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="process-table">
+          <!-- Rows will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button id="prev-page" disabled>Previous</button>
+      <span id="page-info">Page 1</span>
+      <button id="next-page">Next</button>
+    </div>
+
+    <!-- Process Details Modal -->
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <h2 id="modal-name"></h2>
+        <p>PID: <span id="modal-pid"></span></p>
+        <p>CPU: <span id="modal-cpu"></span>%</p>
+        <p>Memory: <span id="modal-memory"></span>%</p>
+        <p>Priority: <span id="modal-priority"></span></p>
+        <button id="terminate-process" class="danger-button">Terminate Process</button>
+        <button id="close-modal">Close</button>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-container">
+      <canvas id="process-chart"></canvas>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
